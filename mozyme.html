@@ -110,7 +110,10 @@ the Lewis structure will be used.</p>
   as <tt><a href="force.html">FORCE</a></tt> calculations), <tt>MOZYME</tt> is 
   discouraged.&nbsp; For proteins in particular, use a larger gradient 
   norm criterion, e.g. <a href="gnorm.html"><tt>GNORM=5</tt>,</a> this will reduce the 
-  possibility of convergence failure.</li>
+  possibility of convergence failure.&nbsp; The default SCF criterion in <tt>MOZYME</tt> 
+  is 1x10<sup>-2</sup> kcal/mol, which can leave errors of 1 to 2 kcal/mol/&Aring; in the 
+  gradients of conjugated systems.&nbsp; <tt><a href="precise.html">PRECISE</a></tt> 
+  tightens the SCF criterion by a factor of 100; see that keyword for details.</li>
 <li>For large systems, the recommended geometry optimizer is <tt>
 <a href="lbfgs.html">LBFGS</a></tt>. This is 
   a modified BFGS optimizer designed to minimize memory usage, and is the 
