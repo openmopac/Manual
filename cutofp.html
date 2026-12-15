@@ -26,8 +26,10 @@ In polymers and solids, a cutoff distance, in &Aring;ngstroms, is needed in orde
 every atom has a correct electric environment.  If no cutoff is set, then
 equivalent atoms would experience different electric fields.  The <tt>CUTOFP</tt>
 distance is set, by default, to 30 &Aring;ngstroms.  In calculating the potential
-due to distant atoms, atoms separated by more than <tt>CUTOFP</tt> are treated
-as if they were at distance <tt>CUTOFP</tt>.  Atoms separated by more than
+due to distant atoms, the apparent distance between atoms is reduced smoothly beyond
+(2/3)<tt>CUTOFP</tt> (or 17 &Aring;ngstroms, if that is smaller), and atoms separated by more
+than <tt>CUTOFP</tt> are treated as if they were all at the same distance, 23.5
+&Aring;ngstroms by default.  Atoms separated by more than
 (2/3)<tt>CUTOFP</tt>, or 17 &Aring;ngstroms if that is smaller, interact as point charges;
 see <a href="Solids_Madelung.html">The Madelung Problem</a> for how the NDDO integrals
 change smoothly into point-charge interactions.

@@ -109,12 +109,13 @@ needed, in which the environment of each ion has the  correct symmetry. In
 addition to having the correct symmetry, the function must  have a continuous
 first derivative, in order for the derivatives to be calculable.
 </p><p>
-A cutof distance is selected, this is called <tt><a href="cutofp.html">CUTOFP</a></tt>; by default this is
-set at 30 &Aring;ngstroms.  The electrostatic terms arising from all atoms up to
-2/3<i>CUTOFP</i> are treated as normal.  Between 2/3<i>CUTOFP</i> and 4/3<i>CUTOFP</i>, the
-apparent distance of the atom is reduced, and for atoms separated by more than
-<i>CUTOFP</i>, the apparent distance is set to <i>CUTOFP</i>.  These three domains can be
-summarized as follows:
+A cutoff distance is selected, this is called <tt><a href="cutofp.html">CUTOFP</a></tt>; by default this is
+set at 30 &Aring;ngstroms.  The electrostatic terms arising from all atoms up to a distance
+<i>L</i> are treated as normal, where <i>L</i> is (2/3)<i>CUTOFP</i> or 17 &Aring;ngstroms,
+whichever is smaller; by default <i>L</i> is 17 &Aring;ngstroms.  Between <i>L</i> and
+<i>CUTOFP</i> the apparent distance of the atom is reduced, and for atoms separated by more
+than <i>CUTOFP</i> the apparent distance is constant, at (<i>L</i>+<i>CUTOFP</i>)/2, that
+is, 23.5 &Aring;ngstroms by default.  These three domains can be summarized as follows:
 </p><p>
 </p><div align="CENTER">
 <table border="1" cellpadding="3">
@@ -122,29 +123,26 @@ summarized as follows:
 <td align="CENTER">Apparent Distance*</td>
 </tr>
 <tr valign="BASELINE"><td align="CENTER">
-<i>R</i><sub><i>AB</i></sub> &lt; (2/3)<i>C</i></td>
+<i>R</i><sub><i>AB</i></sub> &lt; <i>L</i></td>
 <td align="CENTER"><i>R</i><sub><i>AB</i></sub></td>
 </tr>
 <tr valign="BASELINE"><td align="CENTER">
-(2/3)<i>C</i> &lt;<i>R</i><sub><i>AB</i></sub> &lt; (4/3)<i>C</i></td>
+<i>L</i> &lt; <i>R</i><sub><i>AB</i></sub> &lt; <i>C</i></td>
 <td align="CENTER">
-<img align="MIDDLE" alt="$2R_{AB}-C/3-\frac{3}{4}R^2/C$" border="0" height="36" src="img1319.gif" width="137"/></td>
+<i>R</i><sub><i>AB</i></sub> &minus; (<i>R</i><sub><i>AB</i></sub> &minus; <i>L</i>)<sup>2</sup>/(2(<i>C</i> &minus; <i>L</i>))</td>
 </tr>
 <tr valign="BASELINE"><td align="CENTER">
-<i>R</i><sub><i>AB</i></sub> &gt; (4/3)<i>C</i></td>
-<td align="CENTER">C</td>
+<i>R</i><sub><i>AB</i></sub> &gt; <i>C</i></td>
+<td align="CENTER">(<i>L</i> + <i>C</i>)/2</td>
 </tr>
 </table>
 <br/>
-*: C=<i>CUTOFP</i></div>
+*: <i>C</i> = <i>CUTOFP</i>; <i>L</i> = the smaller of (2/3)<i>CUTOFP</i> and 17 &Aring;ngstroms</div>
 <p>
-Inspection of this function  shows that in the region of
-<i>R</i>=(2/3)<i>CUTOFP</i>, the
-function value is
-(2/3)<i>CUTOFP</i> and the derivative is 1.0.  In the region
-<i>R</i>=(4/3)<i>CUTOFP</i> the function has the value <i>CUTOFP</i>, and has a derivative of
-zero. In between these two limits, the value of the derivative decreases
-smoothly from 1.0 to 0.0.
+Inspection of this function shows that at <i>R</i>=<i>L</i> the function value is
+<i>L</i> and the derivative is 1.0.  At <i>R</i>=<i>CUTOFP</i> the function has the value
+(<i>L</i>+<i>CUTOFP</i>)/2 and a derivative of zero.  In between these two limits, the value
+of the derivative decreases smoothly from 1.0 to 0.0.
 </p>
 <h3>From NDDO integrals to point charges</h3>
 <p>
