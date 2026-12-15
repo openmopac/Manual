@@ -55,11 +55,22 @@ half a unit cell away must be ignored.
 </p><p>
 The unit cell must be large enough that an atomic  orbital  in  the center  of  the  unit  cell has an
 insignificant overlap with the atomic orbitals at the ends of the  unit
-cell.   In  practice,  a  translation vector  of more that about 7 or 8 &Aring;ngstrom is
-sufficient.  For one rare group of compounds a larger translation vector is
-needed.  Solids with delocalized <i> <span class="b">&pi;</span></i>-systems,  and  solids  with  very
-small band-gaps will require a larger translation  vector,  in  order  to
-accurately  sample <i>k</i>-space.   For these systems, a translation vector in the
-order of  15-20 &Aring;ngstroms is needed.
+cell, and large enough that the &Gamma; point alone samples <i>k</i>-space well.
+What matters is the smallest distance between opposite faces of the cell (for a polymer, the length of the
+repeat unit), not the lengths of the translation vectors: in an oblique cell the faces can be much closer
+together than the vectors are long.
+</p><p>
+A width of 7 or 8 &Aring;ngstroms is <b>not</b> enough for an accurate heat of formation.  With PM7, the heat of a
+box of 20 water molecules whose faces are 8.45 &Aring; apart is &minus;1402.08 kcal/mol; repeated 2&times;2&times;2,
+3&times;3&times;3 and 4&times;4&times;4 (16.9 to 33.8 &Aring; wide), the heat per 20 waters is &minus;1431.97 kcal/mol in
+every case, 30 kcal/mol lower.  For a LiF cell of 54 atoms whose translation vectors are 7.6 &Aring; long, but whose
+faces are only 6.2 &Aring; apart, the heat per 54 atoms changes by 141 kcal/mol from the cell to its 2&times;2&times;2
+supercell.  Solids with delocalized <i> <span class="b">&pi;</span></i>-systems, and solids with very small band-gaps, need
+the largest cells.
+</p><p>
+If the narrowest width of the unit cell is less than 15 &Aring;, MOPAC prints a warning after the
+empirical formula, and a note under the final heat of formation.  The calculation is not stopped.  To check whether
+the cell is large enough, repeat it (double the repeat unit of a polymer, 2&times;2 for a layer, 2&times;2&times;2 for
+a solid), run the calculation again, and compare the heat per original cell.
 </p></body>
 </html>
