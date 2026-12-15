@@ -66,5 +66,29 @@ energy penalty that biases the peptide bond towards planarity.</p>
 produces an insignificant bias towards planarity in proteins, because most 
 peptide bonds in proteins are almost planar anyhow, and a significant change in 
 barrier heights when reactions involving twisting a peptide bond are modeled.</p>
+<h3>Correction to the planarity of nitrogen in PM6</h3>
+<p class="auto-style3">PM6, and the methods based on it (PM6-D3, PM6-DH+, PM6-DH2, PM6-D3H4,
+etc.), but not PM6-ORG, add a second molecular mechanics correction.&nbsp; It is
+applied to every nitrogen atom that has three ligands, at most one of which is a
+hydrogen atom, as in amides and secondary or tertiary amines:</p>
+<p class="auto-style1"><span class="b">&Delta;</span>H<sub>f</sub>' =
+<span class="b">&Delta;</span>H<sub>f</sub> - 0.5.exp(-10&delta;)</p>
+<p class="auto-style3">where &delta; is 2&pi; minus the sum of the three bond
+angles at the nitrogen atom, in radians.&nbsp; &delta; is zero for a planar nitrogen,
+so this correction favors planar nitrogen atoms.&nbsp; It is not affected by
+<a href="nomm.html"><tt>NOMM</tt></a>.</p>
+<h3>Solids</h3>
+<p class="auto-style3">In polymers, layer systems, and solids, both corrections use,
+for each atom of the group, the image nearest to the nitrogen atom, so a peptide
+linkage or a nitrogen atom with a bond that crosses a face of the unit cell is
+treated exactly as it is in a molecule.&nbsp; Their contributions are included
+in the derivatives with respect to the translation vectors.</p>
+<p class="auto-style3">Changes made in December 2026:&nbsp; the derivatives of the
+nitrogen planarity correction were missing, so PM6 geometries of amides and
+amines did not optimize to the correct minimum; in solids, the derivatives of both
+corrections were assigned to the wrong atoms and translation vectors; and in solids,
+the nitrogen planarity correction did not use the nearest images, so its energy was
+wrong when a ligand of the nitrogen atom was across a face of the unit cell.&nbsp;
+Heats of formation have changed only in the last case.</p>
 </body>
 </html>
