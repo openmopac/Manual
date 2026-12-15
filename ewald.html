@@ -26,9 +26,9 @@
 cut off at any distance (see <a href="Solids_Madelung.html">The Madelung Problem</a>).&nbsp; By default,
 MOPAC handles this with the <a href="cutofp.html"><tt>CUTOFP</tt></a> approximation, in which atoms more
 than <tt>CUTOFP</tt> apart are treated as if they were at distance <tt>CUTOFP</tt>.&nbsp; <tt>EWALD</tt>
-replaces that approximation, in <a href="mozyme.html"><tt>MOZYME</tt></a> calculations on three-dimensional
-solids, by an Ewald sum.&nbsp; The Ewald sum gives the electrostatic potential of the infinite periodic
-lattice of atomic charges exactly, to within a set tolerance, with no cutoff in distance.</p>
+replaces that approximation, in three-dimensional solids, by an Ewald sum.&nbsp; It can be used in
+both <a href="mozyme.html"><tt>MOZYME</tt></a> and conventional calculations.&nbsp; The Ewald sum gives the
+electrostatic potential of the infinite periodic lattice of atomic charges exactly, to within a set tolerance, with no cutoff in distance.</p>
 
 <h2>What is calculated</h2>
 <p>Each atom carries a net charge <i>q</i><sub>A</sub> = <i>Z</i><sub>A</sub> - <i>P</i><sub>A</sub>, its
@@ -78,7 +78,8 @@ interactions, and the default <tt>CUTOFP</tt> should be used.</li>
 <li><tt><a href="cutoff.html">CUTOFF=<i>n.nn</i></a></tt>, <tt>CUTOF1</tt>, and <tt>CUTOF2</tt> work as
 usual.&nbsp; <tt>CUTOF2</tt> is the distance up to which the short-range NDDO terms are used; with
 <tt>CUTOFF=<i>n.nn</i></tt> it is <i>n.nn</i>-0.1 &Aring;ngstroms.&nbsp; Beyond it, the interaction of two
-atoms is that of two point charges, which the Ewald sum includes.</li>
+atoms is that of two point charges, which the Ewald sum includes.&nbsp; In conventional (non-<tt>MOZYME</tt>)
+calculations, <tt>CUTOFF</tt> and <tt>CUTOF2</tt> set only this short-range cutoff.</li>
 <li>Analytic gradients are available for both the atomic positions and the translation vectors, so geometry
 and unit-cell optimizations work as without <tt>EWALD</tt>, with the same accuracy.</li>
 <li>The time-consuming parts of the Ewald sum use as many threads as <a href="threads.html"><tt>THREADS</tt></a>
@@ -134,7 +135,6 @@ Times and peak memory for <tt>1SCF GRADIENTS</tt> on one thread:</p>
 <ul>
 <li><tt>EWALD</tt> can only be used for three-dimensional solids, that is, systems with three translation
 vectors.&nbsp; Polymers and layers are not supported.</li>
-<li><tt>EWALD</tt> can only be used with <a href="mozyme.html"><tt>MOZYME</tt></a>.</li>
 <li><tt>EWALD</tt> can only be used with PM6 (including its variants with dispersion and hydrogen-bond
 corrections, such as PM6-D3H4), PM6-ORG, and PM7, the methods for which energies and gradients with
 <tt>EWALD</tt> have been checked.&nbsp; It cannot be used with AM1, RM1, PM3, or MNDO.</li>
