@@ -1,0 +1,138 @@
+<html>
+
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-60EDW3Y6ET"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-60EDW3Y6ET');
+</script>
+
+
+
+<title>EWALD </title>
+</head>
+<body bgcolor="white">
+
+
+<h1 align="center">
+<tt>EWALD</tt> and <tt>EWALD=<i>n.nn</i></tt>
+</h1>
+<p>In three-dimensional solids, the electrostatic interactions between atoms do not die off fast enough to be
+cut off at any distance (see <a href="Solids_Madelung.html">The Madelung Problem</a>).&nbsp; By default,
+MOPAC handles this with the <a href="cutofp.html"><tt>CUTOFP</tt></a> approximation, in which atoms more
+than <tt>CUTOFP</tt> apart are treated as if they were at distance <tt>CUTOFP</tt>.&nbsp; <tt>EWALD</tt>
+replaces that approximation, in <a href="mozyme.html"><tt>MOZYME</tt></a> calculations on three-dimensional
+solids, by an Ewald sum.&nbsp; The Ewald sum gives the electrostatic potential of the infinite periodic
+lattice of atomic charges exactly, to within a set tolerance, with no cutoff in distance.</p>
+
+<h2>What is calculated</h2>
+<p>Each atom carries a net charge <i>q</i><sub>A</sub> = <i>Z</i><sub>A</sub> - <i>P</i><sub>A</sub>, its
+core charge minus its electron population.&nbsp; The interaction of a pair of atoms is split into two parts:</p>
+<ul>
+<li><b>Short range.</b>&nbsp; For every pair of atoms, and every periodic image of the pair, closer than
+<tt><a href="cutoff.html">CUTOF2</a></tt> (9.9 &Aring;ngstroms by default), the normal NDDO interaction is
+used, minus the interaction of the two atomic charges as point charges.</li>
+<li><b>Long range.</b>&nbsp; The point-charge interaction of all atoms with all other atoms and all their
+periodic images is evaluated by the Ewald method, as a rapidly convergent sum in real space plus a sum over
+reciprocal-lattice vectors.</li>
+</ul>
+<p>Together, these give the NDDO interaction at short range and the exact point-charge interaction at long
+range, which is how NDDO integrals behave at large distances.&nbsp; The Ewald terms enter the one-electron and
+Fock matrices as well as the energy, so the SCF is variational and the gradients are consistent with the
+energy.&nbsp; If the unit cell is not neutral, a uniform neutralizing background charge is included.</p>
+<p>With <tt>EWALD</tt>, the integrals between nearby atoms are the same as in a molecule.&nbsp; For
+example, one ethylene carbonate molecule in a cubic box of side 60 &Aring;ngstroms (PM6) gives a heat of
+formation of -96.664 kcal/mol with <tt>EWALD</tt>, -96.668 kcal/mol for the isolated molecule, and -98.503
+kcal/mol with the default treatment of solids.</p>
+
+<h2>The tolerance, <tt>EWALD=<i>n.nn</i></tt></h2>
+<p>By default the Ewald sums are converged to a tolerance of 10<sup>-8</sup>.&nbsp; A different tolerance
+can be set with <tt>EWALD=<i>n.nn</i></tt>, e.g. <tt>EWALD=1.D-6</tt>; it must be greater than zero and less
+than 0.01.&nbsp; The other parameters of the sum, namely the exponent &alpha;, the real-space cutoff (kept
+between 8 and 14 &Aring;ngstroms), and the reciprocal-space cutoff, are chosen automatically from the
+tolerance, the size of the unit cell, and the number of atoms.&nbsp; The results do not depend on &alpha;.&nbsp;
+The values used are printed at the start of the calculation, for example, for a box of 1728 water molecules:</p>
+<pre>
+ Ewald sum: short-range (NDDO minus point-charge) cutoff:    9.900000 Angstroms
+            tolerance:  1.00E-08, alpha:  0.30657/Angstrom, real-space cutoff:  14.000 Angstroms, k cutoff:   2.632/Angstrom
+            k-vectors (half space):      7946, real-space pairs:     3018752
+</pre>
+
+<h2>Other keywords</h2>
+<ul>
+<li>With <tt>EWALD</tt>, <tt><a href="cutofp.html">CUTOFP</a></tt> no longer truncates the electrostatic
+interactions, and the default <tt>CUTOFP</tt> should be used.</li>
+<li><tt><a href="cutoff.html">CUTOFF=<i>n.nn</i></a></tt>, <tt>CUTOF1</tt>, and <tt>CUTOF2</tt> work as
+usual.&nbsp; <tt>CUTOF2</tt> is the distance up to which the short-range NDDO terms are used; with
+<tt>CUTOFF=<i>n.nn</i></tt> it is <i>n.nn</i>-0.1 &Aring;ngstroms.&nbsp; Beyond it, the interaction of two
+atoms is that of two point charges, which the Ewald sum includes.</li>
+<li>Analytic gradients are available for both the atomic positions and the translation vectors, so geometry
+and unit-cell optimizations work as without <tt>EWALD</tt>, with the same accuracy.</li>
+<li>The time-consuming parts of the Ewald sum use as many threads as <a href="threads.html"><tt>THREADS</tt></a>
+allows.&nbsp; For a given number of threads, the results do not depend on how the work is scheduled.</li>
+</ul>
+
+<h2>When to use <tt>EWALD</tt></h2>
+<p>Use <tt>EWALD</tt> for solids whose unit cells contain charged groups or large dipoles, such as a protein
+with its counter-ions in a box of water.&nbsp; In such cells the <tt>CUTOFP</tt> approximation can prevent
+the SCF from converging.&nbsp; Two PM6-ORG <tt>MOZYME</tt> <tt>1SCF</tt> <tt>CUTOFF=6</tt> calculations on
+chymotrypsin in the same cell illustrate this:</p>
+<div align="center">
+<table border="1" cellpadding="4" cellspacing="0" style="border-collapse: collapse">
+<tr><td align="center">System</td><td align="center">Atoms</td><td align="center">Default (<tt>CUTOFP</tt>)</td>
+<td align="center"><tt>EWALD</tt></td></tr>
+<tr><td>Chymotrypsin, 22 Cl<sup>-</sup>, and water</td><td align="center">25,358</td>
+<td align="center">not converged after 619 iterations; 13.6 GB</td>
+<td align="center">converged in 131 iterations; 5.0 GB</td></tr>
+<tr><td>Chymotrypsin and 22 Cl<sup>-</sup>, no water</td><td align="center">4,706</td>
+<td align="center">not converged after 706 iterations</td>
+<td align="center">converged in 129 iterations</td></tr>
+</table>
+</div>
+<p>For less polar cells, <tt>EWALD</tt> gives the limit that increasing <tt>CUTOFP</tt> approaches.&nbsp;
+For a cell of liquid ethylene carbonate (500 atoms, PM7, <tt>1SCF</tt>), the heat of formation is
+-4177.809 kcal/mol with the default <tt>CUTOFP=30</tt>, -4177.552 with <tt>CUTOFP=45</tt>, -4177.116 with
+<tt>CUTOFP=60</tt>, and -4176.631 with <tt>EWALD</tt>.</p>
+
+<h2>Cost</h2>
+<p><tt>EWALD</tt> is usually faster than the default, and it needs much less memory, because only the
+interactions closer than <tt>CUTOF2</tt> are stored, instead of all those closer than <tt>CUTOFP</tt>.&nbsp;
+Times and peak memory for <tt>1SCF GRADIENTS</tt> on one thread:</p>
+<div align="center">
+<table border="1" cellpadding="4" cellspacing="0" style="border-collapse: collapse">
+<tr><td align="center">System</td><td align="center">Method</td><td align="center">Atoms</td>
+<td align="center">Default</td><td align="center"><tt>EWALD</tt></td></tr>
+<tr><td>Liquid ethylene carbonate</td><td align="center">PM7</td><td align="center">500</td>
+<td align="center">30 s, 148 MB</td><td align="center">20 s, 129 MB</td></tr>
+<tr><td>Liquid ethylene carbonate</td><td align="center">PM7</td><td align="center">1,000</td>
+<td align="center">92 s, 496 MB</td><td align="center">67 s, 244 MB</td></tr>
+<tr><td>Liquid ethylene carbonate</td><td align="center">PM7</td><td align="center">2,000</td>
+<td align="center">245 s, 1.8 GB</td><td align="center">163 s, 443 MB</td></tr>
+<tr><td>Liquid ethylene carbonate</td><td align="center">PM7</td><td align="center">4,000</td>
+<td align="center">1001 s, 4.0 GB</td><td align="center">364 s, 0.9 GB</td></tr>
+<tr><td>Water</td><td align="center">PM6-ORG</td><td align="center">2,187</td>
+<td align="center">301 s, 1.1 GB</td><td align="center">236 s, 383 MB</td></tr>
+<tr><td>Water</td><td align="center">PM6-ORG</td><td align="center">5,184</td>
+<td align="center">833 s, 5.5 GB</td><td align="center">556 s, 0.9 GB</td></tr>
+</table>
+</div>
+
+<h2>Limitations</h2>
+<ul>
+<li><tt>EWALD</tt> can only be used for three-dimensional solids, that is, systems with three translation
+vectors.&nbsp; Polymers and layers are not supported.</li>
+<li><tt>EWALD</tt> can only be used with <a href="mozyme.html"><tt>MOZYME</tt></a>.</li>
+<li><tt>EWALD</tt> can only be used with PM6 (including its variants with dispersion and hydrogen-bond
+corrections, such as PM6-D3H4), PM6-ORG, and PM7.&nbsp; These are the methods in which, in <tt>MOZYME</tt>,
+the two-electron integrals become point-charge interactions at large distances.</li>
+<li><tt>EWALD</tt> cannot be used with <tt>RAPID</tt>.</li>
+</ul>
+<p>In each of these cases the calculation stops with a message explaining why.</p>
+<p>&nbsp;</p>
+</body>
+</html>
