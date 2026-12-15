@@ -38,6 +38,13 @@ The exact NDDO approximation was used at the start of this, then, as the distanc
 the fraction of NDDO used decreased and the fraction of the exact point-charge 
 increased.&nbsp; These changes eliminated the discontinuity and resulted in the 
 error in the derivatives disappearing.</p>
+<p dir="ltr">(This smoothing was applied to <tt>MOZYME</tt> jobs with PM6 and every PM6-based
+method.&nbsp; It also changed their heats of formation, by mixing point-charge interactions in well inside
+the distances at which PM6 was parameterized, so that <tt>MOZYME</tt> and conventional PM6 no longer agreed:
+for a cluster of 16 water molecules the <tt>MOZYME</tt> heat of formation was 1.5 kcal/mol higher.&nbsp;
+PM6 and the PM6-based methods are no longer smoothed in <tt>MOZYME</tt> calculations, so they give the same heat
+of formation as conventional calculations.&nbsp; PM7 and PM6-ORG always use the smoothing, and
+<a href="ewald.html"><tt>EWALD</tt></a> switches it on for the other methods.)</p>
 <p dir="ltr"><b>(2) The number of atoms allowed to be involved in a hydrogen bond was too small</b></p>
 <p style="line-height:1.6">In two proteins a large number of hydrogen bonds in a small volume 
 caused the hydrogen-bond derivative calculation to omit some terms.&nbsp; This 

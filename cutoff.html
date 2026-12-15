@@ -311,6 +311,12 @@ the
 term is used.  Default: for systems of less than 30
 atoms, <tt>CUTOF2</tt> is 1000 &Aring;ngstroms; for systems of 30 or more
 atoms, <tt>CUTOF2</tt> is 9.9 &Aring;ngstroms. </p>
+<p>The change from the NDDO approximation to the simplified integrals at <tt>CUTOF2</tt>
+is sudden, so the energy jumps slightly when an interatomic distance crosses it.&nbsp; In PM7 and PM6-ORG
+the NDDO interactions become exact point-charge interactions by 7 &Aring;ngstroms, so there is no jump
+as long as <tt>CUTOF2</tt> is 7 &Aring;ngstroms or more.&nbsp; PM6, the PM6-based methods (PM6-D3H4,
+PM6-D3, PM6-DH+, ...) and the older methods are not smoothed in <tt>MOZYME</tt> calculations, so they
+give the same heat of formation as a conventional calculation and have this small jump at <tt>CUTOF2</tt>.</p>
 <p>&nbsp;</p>
 </body>
 </html>
