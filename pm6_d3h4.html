@@ -42,7 +42,12 @@ There are three parts to the D3H4 function in PM6-D3H4:</p>
 unmodified, with method-specific (here PM6) variables:&nbsp; s6 = 0.88, alp = 
 22.0, rs18 = 1.0, rs6 = 1.18.</p>
 <p class="MsoBodyText">
-(B) The "H4" hydrogen-bond function developed by Rezac and Hobza.</p>
+(B) The "H4" hydrogen-bond function developed by Rezac and Hobza.&nbsp; A hydrogen
+bond X-H...Y is included when the hydrogen is within 1.4 &Aring; of X.&nbsp; Its energy is
+switched off smoothly as the hydrogen moves away from X: the switch is 1 up to an X-H
+distance of 1.15 &Aring;, and reaches 0 when the hydrogen is as close to another atom
+that could own it (Y, or any other nitrogen, oxygen, or sulfur atom) as it is to X, or
+when X-H reaches 1.4 &Aring;.&nbsp; The same applies in PM6-D3H4X and PM6-ORG.</p>
 <p class="MsoBodyText">
 (C) A correction for the known fault in PM6 that hydrogen - hydrogen steric 
 repulsive interactions are too small. For details, see: Vorlova, B.; 
