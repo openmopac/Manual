@@ -45,10 +45,18 @@ reciprocal-lattice vectors.</li>
 range, which is how NDDO integrals behave at large distances.&nbsp; The Ewald terms enter the one-electron and
 Fock matrices as well as the energy, so the SCF is variational and the gradients are consistent with the
 energy.&nbsp; If the unit cell is not neutral, a uniform neutralizing background charge is included.</p>
-<p>With <tt>EWALD</tt>, the integrals between nearby atoms are the same as in a molecule.&nbsp; For
-example, one ethylene carbonate molecule in a cubic box of side 60 &Aring;ngstroms (PM6) gives a heat of
-formation of -96.664 kcal/mol with <tt>EWALD</tt>, -96.668 kcal/mol for the isolated molecule, and -98.503
-kcal/mol with the default treatment of solids.</p>
+<p><b>Smoothing.</b>&nbsp; For the NDDO interaction to join the point-charge interaction smoothly,
+<tt>EWALD</tt> switches on the smoothing that PM7 and PM6-ORG always use: below 7 &Aring;ngstroms, a part of
+each two-center integral and core-electron attraction is replaced by the point-charge interaction, a part that
+grows with distance (0.03% at 1 &Aring;ngstrom, 3% at 3 &Aring;ngstroms, 14% at 4 &Aring;ngstroms, 41% at 5
+&Aring;ngstroms, all of it at 7 &Aring;ngstroms and beyond).&nbsp; For PM7 and PM6-ORG nothing changes.&nbsp;
+For PM6 and its variants, which are otherwise used without the smoothing, <tt>EWALD</tt> changes the heat of
+formation slightly even between nearby atoms: for one ethylene carbonate molecule, PM6 gives -96.999 kcal/mol
+without the smoothing and -96.668 kcal/mol with it.</p>
+<p>With <tt>EWALD</tt>, the integrals between nearby atoms are the same as in a molecule calculated with the
+same smoothing.&nbsp; For example, one ethylene carbonate molecule in a cubic box of side 60 &Aring;ngstroms
+(PM6) gives a heat of formation of -96.664 kcal/mol with <tt>EWALD</tt>, -96.668 kcal/mol for the isolated
+molecule with the smoothing, and -98.503 kcal/mol with the default treatment of solids.</p>
 
 <h2>The tolerance, <tt>EWALD=<i>n.nn</i></tt></h2>
 <p>By default the Ewald sums are converged to a tolerance of 10<sup>-8</sup>.&nbsp; A different tolerance
@@ -128,8 +136,8 @@ Times and peak memory for <tt>1SCF GRADIENTS</tt> on one thread:</p>
 vectors.&nbsp; Polymers and layers are not supported.</li>
 <li><tt>EWALD</tt> can only be used with <a href="mozyme.html"><tt>MOZYME</tt></a>.</li>
 <li><tt>EWALD</tt> can only be used with PM6 (including its variants with dispersion and hydrogen-bond
-corrections, such as PM6-D3H4), PM6-ORG, and PM7.&nbsp; These are the methods in which, in <tt>MOZYME</tt>,
-the two-electron integrals become point-charge interactions at large distances.</li>
+corrections, such as PM6-D3H4), PM6-ORG, and PM7, the methods for which energies and gradients with
+<tt>EWALD</tt> have been checked.&nbsp; It cannot be used with AM1, RM1, PM3, or MNDO.</li>
 <li><tt>EWALD</tt> cannot be used with <tt>RAPID</tt>.</li>
 </ul>
 <p>In each of these cases the calculation stops with a message explaining why.</p>
