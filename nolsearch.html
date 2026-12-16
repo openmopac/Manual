@@ -1,0 +1,48 @@
+<html>
+
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-60EDW3Y6ET"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-60EDW3Y6ET');
+</script>
+
+
+
+<title>NOLSEARCH</title>
+</head>
+<body bgcolor="white">
+
+
+<h1 align="center"><tt>NOLSEARCH</tt> 
+&nbsp;</h1>
+<p>
+Do not use a line search in the <a href="lbfgs.html">L-BFGS</a> geometry optimizer.
+</p>
+<p>
+By default each cycle of MOPAC's L-BFGS optimizer is a line search along the quasi-Newton
+direction, as in the original L-BFGS-B algorithm: the step is lengthened or shortened until the
+&Delta;H<sub>f</sub> has fallen enough and the gradient along the direction has fallen in magnitude
+(the strong Wolfe conditions). The first trial step is the full quasi-Newton step, and in our
+tests it was accepted about 95% of the time, so most cycles need a single SCF and gradient
+calculation. Each trial point is printed as a cycle. The limits described under
+<a href="slog.html"><tt>SLOG</tt></a> bound the line search, and the first trial step of an
+optimization changes no coordinate by more than 0.05 &Aring; or 0.05 radians.
+</p>
+<p>
+With <tt>NOLSEARCH</tt> every cycle takes the full quasi-Newton step, shortened only by the
+<tt>SLOG</tt> limits, and accepts it even when the &Delta;H<sub>f</sub> rises. This was MOPAC's
+earlier behavior. Without the line search, an optimization from a geometry far from
+a minimum, such as a protein built from a crystal structure in a box of packed water, can make the
+&Delta;H<sub>f</sub> rise and fall by large amounts from one cycle to the next.
+</p>
+<p>
+The keyword <a href="lsearch.html"><tt>LSEARCH</tt></a> asks for the default.
+</p>
+</body>
+</html>
