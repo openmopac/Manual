@@ -64,7 +64,14 @@ can be set with <tt>EWALD=<i>n.nn</i></tt>, e.g. <tt>EWALD=1.D-6</tt>; it must b
 than 0.01.&nbsp; The other parameters of the sum, namely the exponent &alpha;, the real-space cutoff (kept
 between 8 and 14 &Aring;ngstroms), and the reciprocal-space cutoff, are chosen automatically from the
 tolerance, the size of the unit cell, and the number of atoms.&nbsp; The results do not depend on &alpha;.&nbsp;
-The values used are printed at the start of the calculation, for example, for a box of 1728 water molecules:</p>
+Before the calculation starts, the output says how the electrostatics are treated, for example,
+for a MOZYME calculation of a box of 1728 water molecules:</p>
+<pre>
+          Cutoffs: NDDO integrals within  9.90 A (CUTOF2), dipoles to 10.00 A (CUTOF1), overlaps within  7.00 A (CUTOFS)
+                   long-range electrostatics by Ewald summation (tolerance 1.0E-08; details with LARGE)
+</pre>
+<p>With <tt><a href="large.html">LARGE</a></tt>, the parameters of the sum are also printed at the first
+SCF calculation:</p>
 <pre>
  Ewald sum: short-range (NDDO minus point-charge) cutoff:    9.900000 Angstroms
             tolerance:  1.00E-08, alpha:  0.30657/Angstrom, real-space cutoff:  14.000 Angstroms, k cutoff:   2.632/Angstrom
