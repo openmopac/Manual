@@ -36,9 +36,14 @@ information. To reduce the amount of information printed to the output file, add
 <p>For systems of more than 100 atoms the output is reduced automatically, as if <tt>OUTPUT</tt> 
 had been given, and a line in the keyword list says so.&nbsp; The geometry, Cartesian 
 coordinates, atomic charges, atomic orbital populations, eigenvalues and topography are then 
-not printed; the final geometry is still written to the ARC file.&nbsp; Anything asked for by 
-a keyword is still printed, for example the gradients when <a href="gradients.html"><tt>GRADIENTS</tt></a> 
-is present, or the bond orders when <a href="bonds.html"><tt>BONDS</tt></a> is present.</p>
+not printed; the final geometry is still written to the ARC file.&nbsp; Output asked for by 
+a keyword is still printed, except two blocks that grow with the size of the system and are replaced by 
+summaries: with <a href="gradients.html"><tt>GRADIENTS</tt></a> only the largest atomic gradients are 
+printed, and with <a href="bonds.html"><tt>BONDS</tt></a> only a note that the bond orders were not 
+printed.&nbsp; Both are still written to the AUX file when <a href="auxiliary.html"><tt>AUX</tt></a> is 
+present; <tt>OUTPUT(G)</tt> prints the gradients of all atoms, and <a href="large.html"><tt>LARGE</tt></a> 
+prints everything.&nbsp; For a box of 100,868 atoms, <tt>1SCF GRADIENTS BONDS</tt> otherwise writes 
+almost 200,000 lines.</p>
 <ul>
 <li><tt>OUTPUT=</tt><i>n</i> changes the number of atoms above which the output is reduced; 
 for example, <tt>OUTPUT=1000</tt> keeps the full output for systems of up to 1000 atoms.</li>
