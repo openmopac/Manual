@@ -37,7 +37,11 @@ of the two-atom terms in the gradient, and tightens the criteria for geometry op
 Analytic gradients are only correct when the SCF is fully converged: with the default 
 <tt>MOZYME</tt> criterion, errors in the gradient of 1 to 2 kcal/mol/&Aring; can occur in conjugated 
 systems, so use <tt>PRECISE</tt> when accurate gradients are needed. It takes about twice as many 
-SCF iterations. <tt>MOZYME</tt> cannot always reach the tighter criterion. When it has stopped 
+SCF iterations. In a geometry optimization, <tt>MOZYME</tt> normally ends the SCF early once 
+the energy is clearly lower (or higher) than at the previous geometry; with <tt>PRECISE</tt>, or a 
+<a href="scfcrt.html"><tt>SCFCRT</tt></a> or <a href="relscf.html"><tt>RELSCF</tt></a> tighter than the 
+default, every SCF is converged instead, which can take several times as many iterations per step in 
+large systems. <tt>MOZYME</tt> cannot always reach the tighter criterion. When it has stopped 
 improving and the default criterion is satisfied, the SCF is accepted. For the highest precision, 
 finish with a conventional (non-<tt>MOZYME</tt>) <tt><a href="one_scf.html">1SCF</a></tt> 
 calculation if the system is small enough, or run <tt>MOZYME</tt> again starting from the final 
