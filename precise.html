@@ -30,10 +30,11 @@ normally 100. This can be used where more precise results are wanted. If the res
 <p>LBFGS jobs: In the <a href="lbfgs.html"><tt>LBFGS</tt></a> procedure, if&nbsp; <tt>PRECISE</tt> 
 is present then the number of cycles used in identifying the lowest-energy 
 system is increased from 30 to 60.&nbsp; </p>
-<p><a href="mozyme.html"><tt>MOZYME</tt></a> jobs: <tt>PRECISE</tt> makes the SCF criterion 
-100 times tighter, from 1x10<sup>-2</sup> to 1x10<sup>-4</sup> kcal/mol, and 
-<a href="let.html"><tt>LET</tt></a> is set. The criteria for geometry optimization are not 
-changed. Analytic gradients are only correct when the SCF is fully converged: with the default 
+<p><a href="mozyme.html"><tt>MOZYME</tt></a> jobs: <tt>PRECISE</tt> has the same effects as in 
+other calculations. In particular, it makes the SCF criterion 100 times tighter, from 
+1x10<sup>-2</sup> to 1x10<sup>-4</sup> kcal/mol, uses central differences for the derivatives 
+of the two-atom terms in the gradient, and tightens the criteria for geometry optimization. 
+Analytic gradients are only correct when the SCF is fully converged: with the default 
 <tt>MOZYME</tt> criterion, errors in the gradient of 1 to 2 kcal/mol/&Aring; can occur in conjugated 
 systems, so use <tt>PRECISE</tt> when accurate gradients are needed. It takes about twice as many 
 SCF iterations. <tt>MOZYME</tt> cannot always reach the tighter criterion. When it has stopped 
@@ -41,7 +42,8 @@ improving and the default criterion is satisfied, the SCF is accepted. For the h
 finish with a conventional (non-<tt>MOZYME</tt>) <tt><a href="one_scf.html">1SCF</a></tt> 
 calculation if the system is small enough, or run <tt>MOZYME</tt> again starting from the final 
 geometry, which builds the localized molecular orbitals afresh. 
-(In earlier versions of MOPAC, <tt>PRECISE</tt> had no effect in <tt>MOZYME</tt> jobs.)</p>
+(In earlier versions of MOPAC, <tt>PRECISE</tt> was removed from <tt>MOZYME</tt> jobs, 
+<a href="let.html"><tt>LET</tt></a> was set in its place, and it had no effect.)</p>
 <p>See also <a href="let.html"><tt>LET</tt></a>.</p>
 </body>
 </html>
