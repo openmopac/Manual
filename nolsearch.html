@@ -42,6 +42,12 @@ a minimum, such as a protein built from a crystal structure in a box of packed w
 &Delta;H<sub>f</sub> rise and fall by large amounts from one cycle to the next.
 </p>
 <p>
+<tt>NOLSEARCH</tt> also turns off the bond-stretch model that guides each step by default (see
+<a href="precon.html"><tt>PRECON</tt></a>), because that model is always used with a line search.
+If <tt>PRECON</tt> is given as well, the model and the line search are used and <tt>NOLSEARCH</tt>
+has no effect.
+</p>
+<p>
 The keyword <a href="lsearch.html"><tt>LSEARCH</tt></a> asks for the default.
 </p>
 </body>
