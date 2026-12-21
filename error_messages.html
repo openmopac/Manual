@@ -635,6 +635,9 @@ The SCF failed to form. To correct this, add <tt>PL</tt> and try using different
 <b><tt><dt>THE STATE REQUIRED IS NOT PRESENT IN THE SET OF CONFIGURATIONS AVAILABLE</dt></tt></b><strong> (FATAL)</strong>
 <dd>&nbsp; <br/>
 A specific excited state has been specified, but it does not exist in the set of states calculated. Correct the data set and re-run. <a name="BM35485">&nbsp;</a> <a name="BM35486">&nbsp;</a> </dd>
+<b><tt><dt>The system has <i>n</i> orbitals, too many for a conventional SCF (the limit is 46,340). Use MOZYME.</dt></tt></b><strong> (FATAL)</strong>
+<dd>&nbsp; <br/>
+A conventional SCF stores its matrices in packed (lower-triangle) form, indexed with 32-bit integers, which limits it to 46,340 orbitals. Larger systems must use <a href="mozyme.html"><tt><font color="#0000ff"><u>MOZYME</u></font></tt></a>, which does not use these matrices. In practice memory is usually the tighter limit: at 46,340 orbitals the eigenvector matrix alone takes 17 GB. </dd>
 <b><tt><dt>There are more than 200 atoms in moiety</dt></tt></b><strong> (FATAL)</strong>
 <dd>&nbsp; <br/>
 A non-proteinaceous moiety in a protein apparently contains more than <i>N </i>atoms. If this is true, then edit "ligand.F" to change the value of <tt>NATOMR</tt> in subroutine <tt>MOIETY</tt>, re-run "make", and re-run the job. <a name="BM35490">&nbsp;</a> <a name="BM35491">&nbsp;</a> </dd>
