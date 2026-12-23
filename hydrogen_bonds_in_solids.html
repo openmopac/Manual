@@ -80,5 +80,19 @@ is now switched off smoothly between 6.5 and 7 &Aring;.&nbsp; Heats of formation
 with X-Y distances in that range have changed: of the 8,260 molecules of the PM7 reference
 set, 39 by more than 0.1 kcal/mol and at most by 0.9 kcal/mol; crambin (642 atoms) by
 +2.1 kcal/mol.</p>
+<p>(5) In every method that uses Grimme's D3 dispersion (PM6-D3, PM6-D3H4, PM6-D3H4X, and
+PM6-ORG), the D3 terms now use distance cutoffs.&nbsp; The
+dispersion energy already used only pairs of atoms closer than 15 &Aring;; its derivatives
+now use the same pairs (before, pairs up to 52.9 &Aring;).&nbsp; The coordination numbers, which
+before included every pair of atoms, now include only pairs closer than 15 &Aring;, each term
+shifted so that it falls to zero at 15 &Aring;, so the coordination numbers do not jump when an atom
+crosses the cutoff.&nbsp; The hydrogen-hydrogen repulsion correction uses only H-H pairs
+closer than 6 &Aring;, where it is less than 10<sup>-12</sup> kcal/mol.&nbsp; Heats of formation of
+small molecules are unchanged; for a box of 32 water molecules (PM6-ORG, MOZYME) the heat
+of formation changed by -0.0006 kcal/mol, for crambin (642 atoms) by -0.048 kcal/mol
+(PM6-ORG) and -0.010 kcal/mol (PM6-D3H4), and for a 25,000-atom solvated protein (PM6-ORG)
+by about -25 kcal/mol, about 1 cal/mol per atom, because the coordination numbers no
+longer collect tiny contributions from every distant atom.&nbsp; With the cutoffs, the D3
+and H-H terms of large systems take much less time.</p>
 </body>
 </html>
