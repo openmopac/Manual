@@ -36,7 +36,7 @@ information. To reduce the amount of information printed to the output file, add
 <p>For systems of more than 100 atoms the output is reduced automatically, as if <tt>OUTPUT</tt> 
 had been given, and a line in the keyword list says so.&nbsp; The geometry, Cartesian 
 coordinates, atomic charges, atomic orbital populations, eigenvalues and topography are then 
-not printed; the final geometry is still written to the ARC file.&nbsp; Output asked for by 
+not printed; the final geometry is still written to the ARC file.&nbsp; When a geometry optimization stops at its <a href="cycles.html"><tt>CYCLES</tt></a> or <a href="t=n.html"><tt>T=</tt></a> limit no ARC file is written, so the current geometry is printed then.&nbsp; Output asked for by 
 a keyword is still printed, except two blocks that grow with the size of the system and are replaced by 
 summaries: with <a href="gradients.html"><tt>GRADIENTS</tt></a> only the largest atomic gradients are 
 printed, and with <a href="bonds.html"><tt>BONDS</tt></a> only a note that the bond orders were not 
