@@ -1,0 +1,38 @@
+<html>
+
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-60EDW3Y6ET"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-60EDW3Y6ET');
+</script>
+
+
+
+<title>NOPRECON</title>
+</head>
+<body bgcolor="white">
+
+
+<h1 align="center"><tt>NOPRECON</tt> 
+&nbsp;</h1>
+<p>
+Do not use the bond-stretch preconditioner in the <a href="lbfgs.html">L-BFGS</a> geometry optimizer.
+</p>
+<p>
+By default L-BFGS uses a simple model of the bond-stretching force constants to scale every step
+(see <a href="precon.html"><tt>PRECON</tt></a>), whenever every coordinate being optimized is a
+Cartesian coordinate and there is no symmetry. With <tt>NOPRECON</tt>, L-BFGS treats all coordinates
+as equally stiff at the start of every cycle, as it did before the model became the default.
+</p>
+<p>
+<a href="nolsearch.html"><tt>NOLSEARCH</tt></a> also turns the preconditioner off, unless
+<tt>PRECON</tt> is given as well.
+</p>
+</body>
+</html>

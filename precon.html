@@ -23,10 +23,12 @@
 &nbsp;</h1>
 <p>
 Use a simple model of the bond-stretching force constants to guide the
-<a href="lbfgs.html">L-BFGS</a> geometry optimizer.
+<a href="lbfgs.html">L-BFGS</a> geometry optimizer. This is the default whenever every coordinate
+being optimized is a Cartesian coordinate and there is no <a href="symmetry.html">symmetry</a>, so
+the keyword is rarely needed. <a href="noprecon.html"><tt>NOPRECON</tt></a> turns it off.
 </p>
 <p>
-Without <tt>PRECON</tt>, the L-BFGS optimizer starts every cycle by treating all coordinates as
+Without the model, the L-BFGS optimizer starts every cycle by treating all coordinates as
 equally stiff. In a large system the soft motions, such as whole water molecules turning or side
 chains moving, decide how long the steps are, and a stiff bond can then be given a step that is far
 too long for it. The bond overshoots its minimum and swings back and forth for many cycles, while
@@ -35,7 +37,7 @@ protein of 50,000 atoms in a box of water, one C=O bond moved from 1.18 to 1.30 
 1.06 &Aring; in 25 cycles.
 </p>
 <p>
-With <tt>PRECON</tt>, every pair of atoms closer than 3 &Aring; is given a bond-stretching force
+With the model, every pair of atoms closer than 3 &Aring; is given a bond-stretching force
 constant that depends on the distance between them, following the model Hessian of R. Lindh et al.,
 <i>Chem. Phys. Lett.</i> <b>241</b>, 423 (1995). Bending, twisting and moving whole molecules are
 given a small constant force constant. L-BFGS uses this model to scale every step (it is used as a
@@ -43,7 +45,7 @@ preconditioner), so stretching a bond costs about what it really costs, and bond
 pushed past their minima. In periodic systems the neighbors in the adjacent cells are included.
 </p>
 <p>
-In tests, <tt>PRECON</tt> needed:
+In tests, L-BFGS with the model needed:
 </p>
 <ul>
 <li>about 55% of the SCF calculations of plain L-BFGS for a set of 145 small and medium
@@ -52,19 +54,27 @@ molecules, all of which converged;</li>
 80 cycles than plain L-BFGS;</li>
 <li>in a 50,756-atom periodic box of a protein in water, 25 cycles reached a &Delta;H<sub>f</sub>
 5,000 kcal/mol lower than plain L-BFGS, and no bond moved by more than 0.1 &Aring; away from
-normal.</li>
+normal;</li>
+<li>for a 650-atom protein (crambin, MOZYME), plain L-BFGS stopped early because the
+&Delta;H<sub>f</sub> had stopped falling, with the gradient norm still at 43, while with the model the
+optimization converged 168 kcal/mol lower;</li>
+<li>for 13 drug-like molecules of 38 to 118 atoms, about 70% of the SCF calculations.</li>
 </ul>
 <p>
-Each cycle with <tt>PRECON</tt> uses a line search, so <a href="nolsearch.html"><tt>NOLSEARCH</tt></a>
-has no effect. The step limits described under <a href="slog.html"><tt>SLOG</tt></a> still apply.
+A few small or very flexible molecules need more cycles with the model than without it.
+</p>
+<p>
+Each cycle with the model uses a line search, so <a href="nolsearch.html"><tt>NOLSEARCH</tt></a>
+turns the model off, unless <tt>PRECON</tt> is also given; <tt>NOLSEARCH</tt> then has no effect. The step limits described under <a href="slog.html"><tt>SLOG</tt></a> still apply.
 Coordinates that are not to be optimized (optimization flag 0) are left unchanged, and translation
 vectors can be optimized. After a <a href="restart.html"><tt>RESTART</tt></a>, the optimization
 continues from the saved geometry, but the memory of earlier steps starts again.
 </p>
 <p>
-<tt>PRECON</tt> can only be used when every coordinate being optimized is a Cartesian coordinate and
-there is no <a href="symmetry.html">symmetry</a>. Otherwise MOPAC prints a message and L-BFGS runs
-without the model. It has no effect on the other optimizers
+The model can only be used when every coordinate being optimized is a Cartesian coordinate and
+there is no <a href="symmetry.html">symmetry</a>. Otherwise L-BFGS runs without it; MOPAC prints a
+message only if <tt>PRECON</tt> was given. The energy minimizations inside
+<a href="Locate-TS.html"><tt>LOCATE-TS</tt></a> always run without it. It has no effect on the other optimizers
 (<a href="ef.html"><tt>EF</tt></a>, <a href="bfgs.html"><tt>BFGS</tt></a>).
 </p>
 <p>
