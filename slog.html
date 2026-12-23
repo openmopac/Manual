@@ -22,9 +22,24 @@
 <h1 align="center"><tt>SLOG, SLOG=<i>n</i>.<i>nn</i></tt> 
 &nbsp;</h1>
 <p>
-The line-search mechanism in the <a href="lbfgs.html">L-BFGS</a> geometry optimization is replaced with
-a constant step size.  This prevents large steps that could waste time or even
-cause a failure to achieve an SCF.  If <tt>SLOG</tt> is used, changes individual 
-coordinate parameters are limited to 0.20 &Aring;, otherwise if <tt>SLOG=<i>n</i>.<i>nn</i></tt> is used, the limit is <i>n</i>.<i>nn</i> &Aring;.
+<tt>SLOG</tt> limits the size of the steps taken by the <a href="lbfgs.html">L-BFGS</a> geometry optimizer.
+No coordinate may change by more than 0.05 &Aring; (or 0.05 radians for an angle) in one step when
+<tt>SLOG</tt> is used, or by more than <i>n</i>.<i>nn</i> with <tt>SLOG=<i>n</i>.<i>nn</i></tt>.
+Without <tt>SLOG</tt> the limit is 0.20.
+</p>
+<p>
+In addition, the length of the whole step, over all coordinates, may be at most twice the
+root-mean-square length of the last ten steps, and never more than 2 &Aring;.
+</p>
+<p>
+A step that is too long is shortened along its own direction, inside the line search, so the
+optimizer knows the step it actually took and its update of the Hessian stays consistent.
+A smaller limit such as <tt>SLOG</tt> helps when the starting geometry is far from a minimum,
+for example a protein from a crystal structure in a box of packed water: large early steps
+can then move atoms far enough to break bonds or to prevent the SCF from converging.
+The cost is more steps when the geometry needs to move a long way.
+</p>
+<p>
+These limits also bound the line search, which is used unless <a href="nolsearch.html"><tt>NOLSEARCH</tt></a> is present.
 </p></body>
 </html>

@@ -37,6 +37,10 @@ other keywords that modify the SCF criterion is used.
 <a href="ts.html"><tt>TS</tt></a> calculations, the default value of <tt>SCFCRT </tt> is 1x10<sup>-7</sup>. 
 Be careful in <tt>FORCE </tt>calculations - high precision is needed, if high precision 
 is not used, the vibrational frequencies might be wrongly predicted.</p>
+<p>In <a href="mozyme.html"><tt>MOZYME</tt></a> calculations, the default SCF criterion is 
+1x10<sup>-2</sup> kcal/mol, or 1x10<sup>-4</sup> with <a href="precise.html"><tt>PRECISE</tt></a>. 
+If <tt>MOZYME</tt> cannot reach a criterion tighter than its default, the SCF is accepted once it 
+has stopped improving and the default criterion is satisfied.</p>
 <p>
 An overly tight criterion can lead to failure to achieve an SCF,  and
    the consequent failure of the run.&nbsp; See also

@@ -30,6 +30,14 @@ maximum.&nbsp; If <tt><i>n</i></tt> is less than 1 it will be re-set to 1.</p>
 <p>The maximum number of threads is normally equal to the number of cores, even 
 if each core supports two threads.</p>
 <p>In the special case of <tt>THREADS=1</tt>, parallelization is switched off.</p>
+<p><a href="mozyme.html"><tt>MOZYME</tt></a> calculations are multi-threaded, including the 
+SCF, the integrals, the gradients, <a href="eps.html">COSMO</a>, and the dispersion and hydrogen-bond 
+corrections. For chymotrypsin (4684 atoms, PM6-ORG, <tt>CUTOFF=6</tt>), five optimization cycles 
+(<tt>CYCLES=5</tt>) took 489 s on one thread and 35 s on 64 threads of an AMD EPYC 7702; with COSMO, 634 s and 62 s.</p>
+<p>With <tt>THREADS=1</tt> the results are identical to those of the serial program. With more 
+threads they are reproducible from run to run, but can differ from those on one thread in the 
+last digits, because sums are added in a different order: typically by less than 0.001 kcal/mol 
+in the heat of formation and 0.001 kcal/mol/&Aring; in the gradients.</p>
 <p>See also <a href="nogpu.html"><tt>NOGPU</tt></a>.</p>
 </body>
 </html>

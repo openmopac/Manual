@@ -24,6 +24,14 @@
 based on the BFGS optimizer, but it does not store the inverse Hessian, instead 
 it is calculated as needed. Because of this, the L-BFGS method uses very 
 little storage, and is therefore suitable for optimizing very large systems. </p>
+<p>By default each cycle is a line search along the L-BFGS direction, within the limits set by
+<a href="slog.html"><tt>SLOG</tt></a>; most cycles take the full step after a single SCF and gradient
+calculation. To take every full step without a line search, add <a href="nolsearch.html"><tt>NOLSEARCH</tt></a>.</p>
+<p>By default, when every coordinate being optimized is a Cartesian coordinate, a simple model of the
+bond-stretching force constants guides each step (see <a href="precon.html"><tt>PRECON</tt></a>), so
+that stiff bonds are not pushed past their minima. It usually also reduces the number of cycles needed,
+most of all for large systems such as proteins in water, and solids.
+<a href="noprecon.html"><tt>NOPRECON</tt></a> turns it off.</p>
 <p>The L-BFGS optimizer is the default if 100 or more variables are to be 
 optimized.&nbsp; For such systems, L-BFGS is more efficient than Baker's 
 Eigenfollowing, however there is no guarantee that the L-BFGS method will 
