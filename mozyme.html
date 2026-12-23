@@ -85,6 +85,16 @@ necessary.&nbsp; With 2Gb of RAM, systems of up to 18,500 atoms can be run
 without significant paging.&nbsp; A system of 36,774 atoms ran successfully 
 using 8.2Gb of memory, but each geometry optimization cycle took about two 
 hours.</p>
+<p>Since December 2026 there is no fixed limit on the number of atoms in a MOZYME
+calculation (before, it was 46,000 atoms), and the table of which pairs of atoms
+interact is stored only for the pairs that do, rather than for every pair.&nbsp; For example,
+chymotrypsin in a periodic box of water, with
+<a href="PM6-ORG.html"><tt>PM6-ORG</tt></a> and <a href="ewald.html"><tt>EWALD</tt></a>,
+ran with 50,756 atoms in 8.6 Gb of memory, and with 100,868 atoms in 17 Gb; after the first,
+each geometry step took one to three minutes on 64 threads.&nbsp; If a system is still too large, because
+one of the arrays MOZYME needs would have more than 2,147,483,647 elements, the job stops
+with a message saying so; a smaller <a href="cutoff.html"><tt>CUTOFF</tt></a> reduces the
+number of interactions.</p>
 <p>If polarizabilities are required, use <tt>
 <font color="#0000ff"><a href="static.html"><u>STATIC</u></a></font></tt>.&nbsp; If keyword <tt>
 <a href="polar.html">POLAR</a></tt> 
