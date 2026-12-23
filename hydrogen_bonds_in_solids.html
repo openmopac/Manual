@@ -1,0 +1,84 @@
+<html>
+
+<head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-60EDW3Y6ET"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-60EDW3Y6ET');
+</script>
+
+
+
+<title>Hydrogen-bond corrections in solids</title>
+</head>
+<body bgcolor="white">
+
+
+<h1 align="center">Hydrogen-bond corrections in solids</h1>
+<p>The hydrogen-bond corrections of <a href="pm7.html"><tt>PM7</tt></a>,
+<a href="pm6_dh_plus.html"><tt>PM6-DH+</tt></a>, <a href="pm6_dh2.html"><tt>PM6-DH2</tt></a>,
+<a href="pm6_d3h4.html"><tt>PM6-D3H4</tt></a>, <a href="pm6_d3h4x.html"><tt>PM6-D3H4X</tt></a>,
+and <a href="PM6-ORG.html"><tt>PM6-ORG</tt></a> are evaluated for each hydrogen bond
+X-H...Y, where X and Y are nitrogen or oxygen atoms and H is the hydrogen atom
+covalently bonded to X.&nbsp; Hydrogen bonds are looked for out to a cutoff distance
+between X and Y of 7 &Aring; in PM7, 10 &Aring; in PM6-DH+, and 5.5 &Aring; in the
+other methods.&nbsp; In PM7 the energy of a hydrogen bond is switched off smoothly as the
+X-Y distance goes from 6.5 to 7 &Aring;, so that it is zero at the cutoff.</p>
+<h2>Polymers, layer systems, and solids</h2>
+<p>In a periodic system, each hydrogen bond uses one image of each atom:</p>
+<ul>
+<li>X is the atom in the unit cell,</li>
+<li>H is the image of the hydrogen atom nearest to X,</li>
+<li>Y can be any image of the acceptor atom that is within the cutoff distance of X.&nbsp;
+When the cutoff is more than half the size of the unit cell, more than one image of the
+same acceptor atom can be within the cutoff: each of these images makes a hydrogen bond
+of its own, exactly as it would if the unit cell were replaced by a larger supercell.&nbsp;
+In PM7 and PM6-DH+ the acceptor can also be an image of X itself, one unit cell away;
+in the other methods it cannot, which matters only if a translation vector is shorter
+than 5.5 &Aring;,</li>
+<li>the atoms bonded to X, and to Y, that the correction uses are the images nearest
+to X, and to Y, and where a choice between them depends on their distance from H, that
+distance is taken between these images.</li>
+</ul>
+<p>All the distances, angles, and torsion angles of a hydrogen bond are calculated
+from these positions, and its contribution to the derivatives, including the
+derivatives with respect to the translation vectors, is given to the same images.&nbsp;
+A system and an equivalent supercell therefore have the same hydrogen bonds.</p>
+<p>In PM6-DH2, the hydrogen-bond energy depends on the partial charges on the hydrogen and
+acceptor atoms.&nbsp; The derivatives do not include the change in these charges
+with geometry, so PM6-DH2 gradients are approximate, in molecules as well as in
+solids.</p>
+<h2>Changes made in December 2026</h2>
+<p>(1) Hydrogen bonds with a very small or a positive energy, typically ones near the
+cutoff distance or with an unfavorable angle, did not contribute to the derivatives.&nbsp;
+The derivatives of all six methods are now consistent with the energy; heats of
+formation of molecules are unchanged, but optimized geometries can change slightly.</p>
+<p>(2) In solids, when the cutoff distance was more than half the size of the unit cell,
+at most one image of each acceptor was used and an image of the donor atom itself was
+never used, so some hydrogen bonds were missed; and the distances and angles of a
+hydrogen bond, and the choice of the atoms bonded to X and Y, could be taken from
+different images of the same atom.&nbsp; As a result, heats of formation of solids have changed.&nbsp; For
+a box of 20 water molecules (edge 8.45 &Aring;), the heat of formation changed by
+-29.6 kcal/mol (PM7), -23.3 (PM6-DH+), -3.1 (PM6-DH2), and -0.6 (PM6-D3H4 and
+PM6-ORG); the hydrogen-bond energy of the box is now exactly one eighth of that of a
+2x2x2 supercell.&nbsp; The derivatives with respect to the translation vectors are now
+consistent with the energy.</p>
+<p>(3) In every method that uses Grimme's D3 dispersion
+(<a href="pm6_d3.html"><tt>PM6-D3</tt></a>, PM6-D3H4, PM6-D3H4X, and PM6-ORG), the
+derivatives of the D3 term were 5.8% too large.&nbsp; Heats of formation are
+unchanged, but optimized geometries can change slightly.</p>
+<p>(4) In PM7 the energy of a hydrogen bond was still about half its full value when the
+X-Y distance reached the 7 &Aring; cutoff, so the heat of formation changed abruptly, by up
+to about 0.2 kcal/mol, whenever a hydrogen bond crossed the cutoff (for example, in
+geometry optimizations, and in solids when a translation vector changed).&nbsp; The energy
+is now switched off smoothly between 6.5 and 7 &Aring;.&nbsp; Heats of formation of systems
+with X-Y distances in that range have changed: of the 8,260 molecules of the PM7 reference
+set, 39 by more than 0.1 kcal/mol and at most by 0.9 kcal/mol; crambin (642 atoms) by
++2.1 kcal/mol.</p>
+</body>
+</html>

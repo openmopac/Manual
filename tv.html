@@ -49,6 +49,10 @@ large enough, an atom might interact incorrectly with its equivalent atom in an
 adjacent unit cell.&nbsp; If the cluster unit cell is too small, the error 
 message "<span><strong>Volume of unit cell unreasonably small</strong>" will be printed and the 
 job stopped.</span></p>
+<p>A cell that is large enough to run can still be too small for an accurate heat of formation, because
+MOPAC samples only the &Gamma; point.  If the smallest distance between opposite faces of the cell (for a
+polymer, the length of the repeat unit) is less than 15&nbsp;&Aring;, MOPAC prints a warning; see
+<a href="Solids_cluster.html">The Cluster</a> for what the heat of formation does in such cells, and how to check it.</p>
 <h3>Historical and background 
 interest.</h3>
 The translation vector is the distance through which an atom must be moved
