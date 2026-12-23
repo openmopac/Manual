@@ -27,7 +27,8 @@ and <a href="PM6-ORG.html"><tt>PM6-ORG</tt></a> are evaluated for each hydrogen 
 X-H...Y, where X and Y are nitrogen or oxygen atoms and H is the hydrogen atom
 covalently bonded to X.&nbsp; Hydrogen bonds are looked for out to a cutoff distance
 between X and Y of 7 &Aring; in PM7, 10 &Aring; in PM6-DH+, and 5.5 &Aring; in the
-other methods.</p>
+other methods.&nbsp; In PM7 the energy of a hydrogen bond is switched off smoothly as the
+X-Y distance goes from 6.5 to 7 &Aring;, so that it is zero at the cutoff.</p>
 <h2>Polymers, layer systems, and solids</h2>
 <p>In a periodic system, each hydrogen bond uses one image of each atom:</p>
 <ul>
@@ -71,5 +72,13 @@ consistent with the energy.</p>
 (<a href="pm6_d3.html"><tt>PM6-D3</tt></a>, PM6-D3H4, PM6-D3H4X, and PM6-ORG), the
 derivatives of the D3 term were 5.8% too large.&nbsp; Heats of formation are
 unchanged, but optimized geometries can change slightly.</p>
+<p>(4) In PM7 the energy of a hydrogen bond was still about half its full value when the
+X-Y distance reached the 7 &Aring; cutoff, so the heat of formation changed abruptly, by up
+to about 0.2 kcal/mol, whenever a hydrogen bond crossed the cutoff (for example, in
+geometry optimizations, and in solids when a translation vector changed).&nbsp; The energy
+is now switched off smoothly between 6.5 and 7 &Aring;.&nbsp; Heats of formation of systems
+with X-Y distances in that range have changed: of the 8,260 molecules of the PM7 reference
+set, 39 by more than 0.1 kcal/mol and at most by 0.9 kcal/mol; crambin (642 atoms) by
++2.1 kcal/mol.</p>
 </body>
 </html>
