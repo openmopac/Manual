@@ -29,9 +29,7 @@ Mechanical Methods",
 	Jan Rezac and Pavel Hobza,&nbsp;  Journal of Chemical Theory and Computation, <strong>2012</strong>
 <em>8</em> (1), 141-151 
 DOI: 10.1021/ct200751e.</p><p>
-This implementation allows reactions to be modeled, but does not allow for 
-periodic boundary conditions, i.e., it should not be used for modeling molecular 
-solids of the type found in organic chemistry.</p>
+This implementation allows reactions to be modeled.</p>
 <p>Since December 2026, the hydrogen-bond correction uses the images of the atoms consistently in solids,
 and its derivatives, and those of the D3 term, are consistent with the energy, and the D3 and hydrogen-hydrogen repulsion terms use distance cutoffs; see
 <a href="hydrogen_bonds_in_solids.html">Hydrogen-bond corrections in solids</a>.</p>
@@ -42,7 +40,12 @@ There are three parts to the D3H4 function in PM6-D3H4:</p>
 unmodified, with method-specific (here PM6) variables:&nbsp; s6 = 0.88, alp = 
 22.0, rs18 = 1.0, rs6 = 1.18.</p>
 <p class="MsoBodyText">
-(B) The "H4" hydrogen-bond function developed by Rezac and Hobza.</p>
+(B) The "H4" hydrogen-bond function developed by Rezac and Hobza.&nbsp; A hydrogen
+bond X-H...Y is included when the hydrogen is within 1.4 &Aring; of X.&nbsp; Its energy is
+switched off smoothly as the hydrogen moves away from X: the switch is 1 up to an X-H
+distance of 1.15 &Aring;, and reaches 0 when the hydrogen is as close to another atom
+that could own it (Y, or any other nitrogen, oxygen, or sulfur atom) as it is to X, or
+when X-H reaches 1.4 &Aring;.&nbsp; The same applies in PM6-D3H4X and PM6-ORG.</p>
 <p class="MsoBodyText">
 (C) A correction for the known fault in PM6 that hydrogen - hydrogen steric 
 repulsive interactions are too small. For details, see: Vorlova, B.; 
