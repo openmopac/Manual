@@ -22,9 +22,14 @@
 <h1 align="center">
 <tt>THREADS=n</tt>
 </h1>
-<p>By default, the maximum number of threads are used.&nbsp; To reduce this 
-number, use <tt>THREADS=<i>n</i></tt>, where <tt><i>n</i></tt> is the number of threads to be 
-used. </p>
+<p>By default, one thread is used, which is best for small systems and when several jobs run at the 
+same time.&nbsp; To use more, add <tt>THREADS=<i>n</i></tt>, where <tt><i>n</i></tt> is the number 
+of threads to be used.&nbsp; This is worthwhile for large systems, particularly with 
+<a href="mozyme.html"><tt>MOZYME</tt></a>; the number of cores in the computer is a good choice, or, 
+if the cores are of two kinds, the number of fast (performance) cores.</p>
+<p>The default can be changed with the environment variable <tt>OMP_NUM_THREADS</tt>; 
+<tt>THREADS=<i>n</i></tt> takes precedence over it.&nbsp; In MOPAC 23.2.6 and earlier, the default was 
+to use all the cores.</p>
 <p>When more than one thread is used, the output gives the parallel efficiency after the 
 wall-clock and computation times, for example</p>
 <pre>          WALL-CLOCK TIME         =         16 MINUTES AND 6.012 SECONDS
