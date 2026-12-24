@@ -94,5 +94,15 @@ of formation changed by -0.0006 kcal/mol, for crambin (642 atoms) by -0.048 kcal
 by about -25 kcal/mol, about 1 cal/mol per atom, because the coordination numbers no
 longer collect tiny contributions from every distant atom.&nbsp; With the cutoffs, the D3
 and H-H terms of large systems take much less time.</p>
+<p>(6) In <a href="pm6_d3h4.html"><tt>PM6-D3H4</tt></a>, PM6-D3H4X, and PM6-ORG, a hydrogen
+bond was used only if its hydrogen was within 1.15 &Aring; of the donor X, which is where
+the H4 function begins to switch the bond off as the proton moves toward the acceptor.&nbsp;
+So when an X-H bond stretched past 1.15 &Aring;, all the hydrogen bonds of that hydrogen
+vanished at once: the heat of formation changed abruptly by up to several kcal/mol, which
+the gradient could not show, and geometry optimizations could stall.&nbsp; Hydrogens up to
+1.4 &Aring; from X are now included, and their hydrogen bonds are switched off smoothly
+(see <a href="pm6_d3h4.html"><tt>PM6-D3H4</tt></a>).&nbsp; Heats of formation are
+unchanged when every hydrogen-bonded hydrogen is within 1.15 &Aring; of its donor, as in
+most structures near a minimum.</p>
 </body>
 </html>
