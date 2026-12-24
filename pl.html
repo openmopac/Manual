@@ -31,15 +31,20 @@ as <tt><a href="pulay.html">PULAY</a></tt>, <tt><a href="king.html">KING</a></tt
 <a href="shift.html">SHIFT</a></tt>, and <tt><a href="damp.html">DAMP</a></tt> 
 to find the method that works best.<p>The rate of change in the electronic 
 structure is given by the quantity PLS in the output.&nbsp; For example, in the 
-line:</p><pre>ITERATION   7 PLS= 0.168E-01 0.395E-06 ENERGY      -34.585270 DELTAE   -2.2653063</pre>
+line:</p><pre>ITERATION   7 PLS= 0.168E-01 0.395E-06 ENERGY  -34.585270 DELTAE  -2.2653063</pre>
 the alpha wavefunction changed by 0.0168 between iteration 6 and iteration 7.  At the same time, the beta wavefunction changed by 0.000000395. 
 The change in energy over these iterations is -2.265 kcal/mol.<p>If the 
 calculation uses a restricted Hartree-Fock method, then the line would look like 
 this: </p>
-<pre>ITERATION   7 PLS= 0.900E-02 0.000E+00 ENERGY       46.712559 DELTAE   -0.3203785</pre>
+<pre>ITERATION   7 PLS= 0.900E-02 0.000E+00 ENERGY  46.712559 DELTAE  -0.3203785</pre>
 <p>Now the change in total wavefunction between iteration 6 and 7 would be 
 0.009.&nbsp; The second number, here 0.000E+00, is not used and should be 
 ignored.</p>
+<p>The ENERGY and DELTAE columns are only as wide as they need to be.&nbsp; A column 
+widens when a number needs more room, for example a large energy change in the 
+first iterations, and then keeps that width for the rest of the calculation, so the 
+lines stay aligned.&nbsp; Energies and energy changes are printed in full, however 
+large.</p>
 <p>The precise meaning of PLS depends on whether the calculation uses
 <a href="mozyme.html"><tt>MOZYME</tt></a> or the conventional, default, method.</p>
 <h3>Definition of PLS for conventional SCF calculations</h3>
