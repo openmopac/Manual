@@ -25,6 +25,18 @@
 <p>By default, the maximum number of threads are used.&nbsp; To reduce this 
 number, use <tt>THREADS=<i>n</i></tt>, where <tt><i>n</i></tt> is the number of threads to be 
 used. </p>
+<p>When more than one thread is used, the output gives the parallel efficiency after the 
+wall-clock and computation times, for example</p>
+<pre>          WALL-CLOCK TIME         =         16 MINUTES AND 6.012 SECONDS
+          COMPUTATION TIME        =          1 DAY 3 HOURS 4 MINUTES AND 22.313 SECONDS
+          PARALLEL EFFICIENCY     =         79% (100.9 OF 128 THREADS BUSY ON AVERAGE)</pre>
+<p>The computation time is the CPU time of all threads added together, so it can be much longer than 
+the wall-clock time. The efficiency is the computation time divided by the wall-clock time times the 
+number of threads. A low efficiency means that many threads were waiting, usually because the 
+system is too small for that many threads or because part of the work runs on one thread: 
+the same calculation on fewer threads would then take little longer and leave cores free for other 
+jobs. Threads that wait only briefly keep running and are counted as busy, so the figure is an upper 
+bound. It is not printed for calculations shorter than one second.</p>
 <p>If <tt><i>n</i></tt> is greater than the maximum, it will be re-set to the 
 maximum.&nbsp; If <tt><i>n</i></tt> is less than 1 it will be re-set to 1.</p>
 <p>The maximum number of threads is normally equal to the number of cores, even 
