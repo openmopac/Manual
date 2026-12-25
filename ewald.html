@@ -14,19 +14,28 @@
 
 
 
-<title>EWALD </title>
+<title>EWALD and NOEWALD</title>
 </head>
 <body bgcolor="white">
 
 
 <h1 align="center">
-<tt>EWALD</tt> and <tt>EWALD=<i>n.nn</i></tt>
+<tt>EWALD</tt>, <tt>EWALD=<i>n.nn</i></tt>, and <tt>NOEWALD</tt>
 </h1>
 <p>In three-dimensional solids, the electrostatic interactions between atoms do not die off fast enough to be
-cut off at any distance (see <a href="Solids_Madelung.html">The Madelung Problem</a>).&nbsp; By default,
-MOPAC handles this with the <a href="cutofp.html"><tt>CUTOFP</tt></a> approximation, in which atoms more
-than <tt>CUTOFP</tt> apart are treated as if they were at distance <tt>CUTOFP</tt>.&nbsp; <tt>EWALD</tt>
-replaces that approximation, in three-dimensional solids, by an Ewald sum.&nbsp; It can be used in
+cut off at any distance (see <a href="Solids_Madelung.html">The Madelung Problem</a>).&nbsp; MOPAC has two
+ways to handle this.&nbsp; One is an Ewald sum.&nbsp; The other is the <a href="cutofp.html"><tt>CUTOFP</tt></a>
+approximation, in which atoms more than <tt>CUTOFP</tt> apart are treated as if they were at distance
+<tt>CUTOFP</tt>.</p>
+<ul>
+<li><b>PM7 and PM6-ORG:</b> from version 23.3.0, the Ewald sum is the default in three-dimensional
+solids.&nbsp; <tt>NOEWALD</tt> selects the <tt>CUTOFP</tt> approximation, which earlier versions used.</li>
+<li><b>PM6 and its variants</b> (such as PM6-D3H4): the <tt>CUTOFP</tt> approximation is the default, and
+<tt>EWALD</tt> selects the Ewald sum.&nbsp; See <a href="#pm6">EWALD and PM6</a> for the reason.</li>
+<li><b>Other methods, polymers, and layers:</b> only the <tt>CUTOFP</tt> approximation is available.</li>
+</ul>
+<p>The output says which one is used.&nbsp; Heats of formation of solids from the two should not be
+compared with each other.&nbsp; The Ewald sum can be used in
 both <a href="mozyme.html"><tt>MOZYME</tt></a> and conventional calculations.&nbsp; The Ewald sum gives the
 electrostatic potential of the infinite periodic lattice of atomic charges exactly, to within a set tolerance, with no cutoff in distance.</p>
 
@@ -49,14 +58,18 @@ energy.&nbsp; If the unit cell is not neutral, a uniform neutralizing background
 <tt>EWALD</tt> switches on the smoothing that PM7 and PM6-ORG always use: below 7 &Aring;ngstroms, a part of
 each two-center integral and core-electron attraction is replaced by the point-charge interaction, a part that
 grows with distance (0.03% at 1 &Aring;ngstrom, 3% at 3 &Aring;ngstroms, 14% at 4 &Aring;ngstroms, 41% at 5
-&Aring;ngstroms, all of it at 7 &Aring;ngstroms and beyond).&nbsp; For PM7 and PM6-ORG nothing changes.&nbsp;
-For PM6 and its variants, which are otherwise used without the smoothing, <tt>EWALD</tt> changes the heat of
-formation slightly even between nearby atoms: for one ethylene carbonate molecule, PM6 gives -96.999 kcal/mol
-without the smoothing and -96.668 kcal/mol with it.</p>
+&Aring;ngstroms, all of it at 7 &Aring;ngstroms and beyond).&nbsp; For PM7 and PM6-ORG nothing changes.</p>
+<p><a name="pm6"></a><b><tt>EWALD</tt> and PM6.</b>&nbsp; PM6 and its variants were parameterized without the
+smoothing, so <tt>EWALD</tt> also changes the interactions between nearby atoms.&nbsp; The change is small in
+molecular solids: for one ethylene carbonate molecule, PM6 gives -96.999 kcal/mol without the smoothing and
+-96.668 kcal/mol with it.&nbsp; It can be large in ionic solids and in solids that contain transition metals:
+for corundum, <tt>EWALD</tt> raises the PM6 heat of formation by 44 kcal/mol per Al<sub>2</sub>O<sub>3</sub>,
+of which 35 kcal/mol comes from the smoothing.&nbsp; For this reason <tt>EWALD</tt> is not the default for
+PM6.</p>
 <p>With <tt>EWALD</tt>, the integrals between nearby atoms are the same as in a molecule calculated with the
 same smoothing.&nbsp; For example, one ethylene carbonate molecule in a cubic box of side 60 &Aring;ngstroms
 (PM6) gives a heat of formation of -96.664 kcal/mol with <tt>EWALD</tt>, -96.668 kcal/mol for the isolated
-molecule with the smoothing, and -98.503 kcal/mol with the default treatment of solids.</p>
+molecule with the smoothing, and -98.503 kcal/mol with the <tt>CUTOFP</tt> approximation.</p>
 
 <h2>The tolerance, <tt>EWALD=<i>n.nn</i></tt></h2>
 <p>By default the Ewald sums are converged to a tolerance of 10<sup>-8</sup>.&nbsp; A different tolerance
@@ -93,14 +106,14 @@ and unit-cell optimizations work as without <tt>EWALD</tt>, with the same accura
 allows.&nbsp; For a given number of threads, the results do not depend on how the work is scheduled.</li>
 </ul>
 
-<h2>When to use <tt>EWALD</tt></h2>
-<p>Use <tt>EWALD</tt> for solids whose unit cells contain charged groups or large dipoles, such as a protein
+<h2>Comparison with the <tt>CUTOFP</tt> approximation</h2>
+<p>The Ewald sum matters most for solids whose unit cells contain charged groups or large dipoles, such as a protein
 with its counter-ions in a box of water.&nbsp; In such cells the <tt>CUTOFP</tt> approximation can prevent
 the SCF from converging.&nbsp; Two PM6-ORG <tt>MOZYME</tt> <tt>1SCF</tt> <tt>CUTOFF=6</tt> calculations on
 chymotrypsin in the same cell illustrate this:</p>
 <div align="center">
 <table border="1" cellpadding="4" cellspacing="0" style="border-collapse: collapse">
-<tr><td align="center">System</td><td align="center">Atoms</td><td align="center">Default (<tt>CUTOFP</tt>)</td>
+<tr><td align="center">System</td><td align="center">Atoms</td><td align="center"><tt>CUTOFP</tt></td>
 <td align="center"><tt>EWALD</tt></td></tr>
 <tr><td>Chymotrypsin, 22 Cl<sup>-</sup>, and water</td><td align="center">25,358</td>
 <td align="center">not converged after 619 iterations; 13.6 GB</td>
@@ -112,17 +125,26 @@ chymotrypsin in the same cell illustrate this:</p>
 </div>
 <p>For less polar cells, <tt>EWALD</tt> gives the limit that increasing <tt>CUTOFP</tt> approaches.&nbsp;
 For a cell of liquid ethylene carbonate (500 atoms, PM7, <tt>1SCF</tt>), the heat of formation is
--4177.809 kcal/mol with the default <tt>CUTOFP=30</tt>, -4177.552 with <tt>CUTOFP=45</tt>, -4177.116 with
+-4177.809 kcal/mol with <tt>CUTOFP=30</tt>, -4177.552 with <tt>CUTOFP=45</tt>, -4177.116 with
 <tt>CUTOFP=60</tt>, and -4176.631 with <tt>EWALD</tt>.</p>
+<p>For PM7, the two give nearly the same results for most crystals.&nbsp; In a test of 238 crystals of 24 to 240
+atoms, the heat of formation changed by 0.005 kcal/mol per atom (median), and by more than 0.1 kcal/mol per atom
+in 19 crystals, mostly ionic or containing transition metals.&nbsp; When 60 crystals were optimized, the volume
+of the unit cell changed by 1.2% on average, and the agreement with X-ray volumes was about the same.</p>
+
+<h2><a name="noewald"></a><tt>NOEWALD</tt></h2>
+<p>Use <tt>NOEWALD</tt> to reproduce or continue PM7 and PM6-ORG calculations on solids that were run with a
+version of MOPAC before 23.3.0.&nbsp; It has no effect in calculations that would not use the Ewald sum.&nbsp;
+<tt>EWALD</tt> and <tt>NOEWALD</tt> cannot be used together.</p>
 
 <h2>Cost</h2>
-<p><tt>EWALD</tt> is usually faster than the default, and it needs much less memory, because only the
+<p><tt>EWALD</tt> is usually faster than the <tt>CUTOFP</tt> approximation, and it needs much less memory, because only the
 interactions closer than <tt>CUTOF2</tt> are stored, instead of all those closer than <tt>CUTOFP</tt>.&nbsp;
 Times and peak memory for <tt>1SCF GRADIENTS</tt> on one thread:</p>
 <div align="center">
 <table border="1" cellpadding="4" cellspacing="0" style="border-collapse: collapse">
 <tr><td align="center">System</td><td align="center">Method</td><td align="center">Atoms</td>
-<td align="center">Default</td><td align="center"><tt>EWALD</tt></td></tr>
+<td align="center"><tt>CUTOFP</tt></td><td align="center"><tt>EWALD</tt></td></tr>
 <tr><td>Liquid ethylene carbonate</td><td align="center">PM7</td><td align="center">500</td>
 <td align="center">30 s, 148 MB</td><td align="center">20 s, 129 MB</td></tr>
 <tr><td>Liquid ethylene carbonate</td><td align="center">PM7</td><td align="center">1,000</td>
@@ -145,9 +167,10 @@ vectors.&nbsp; Polymers and layers are not supported.</li>
 <li><tt>EWALD</tt> can only be used with PM6 (including its variants with dispersion and hydrogen-bond
 corrections, such as PM6-D3H4), PM6-ORG, and PM7, the methods for which energies and gradients with
 <tt>EWALD</tt> have been checked.&nbsp; It cannot be used with AM1, RM1, PM3, or MNDO.</li>
-<li><tt>EWALD</tt> cannot be used with <tt>RAPID</tt>.</li>
+<li><tt>EWALD</tt> cannot be used with <tt>RAPID</tt> or <tt>LOCATE-TS</tt>, which uses <tt>RAPID</tt>.</li>
 </ul>
-<p>In each of these cases the calculation stops with a message explaining why.</p>
+<p>In each of these cases, a calculation with the keyword <tt>EWALD</tt> stops with a message explaining why.&nbsp;
+Without the keyword, the <tt>CUTOFP</tt> approximation is used.</p>
 <p>&nbsp;</p>
 </body>
 </html>
