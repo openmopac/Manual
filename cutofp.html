@@ -44,7 +44,8 @@ When <tt>CUTOFP</tt> is less than the default, the number of two-electron
 integrals is reduced.&nbsp; This can allow larger systems to be run.</p>
 <p>
 In three-dimensional solids, <tt><a href="ewald.html">EWALD</a></tt> replaces the 
-<tt>CUTOFP</tt> approximation by an Ewald sum, which has no cutoff in distance; with <tt>EWALD</tt>, the default 
-<tt>CUTOFP</tt> should be used.</p>
+<tt>CUTOFP</tt> approximation by an Ewald sum, which has no cutoff in distance.&nbsp; From version 23.3.0, this is 
+the default for PM7 and PM6-ORG, so <tt>CUTOFP</tt> no longer changes the electrostatic interactions in those 
+calculations.&nbsp; To use <tt>CUTOFP</tt> with them, add <tt><a href="ewald.html#noewald">NOEWALD</a></tt>.</p>
 </body>
 </html>
