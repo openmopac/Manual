@@ -30,6 +30,10 @@ if the cores are of two kinds, the number of fast (performance) cores.</p>
 <p>The default can be changed with the environment variable <tt>OMP_NUM_THREADS</tt>; 
 <tt>THREADS=<i>n</i></tt> takes precedence over it.&nbsp; In MOPAC 23.2.6 and earlier, the default was 
 to use all the cores.</p>
+<p>The Linux package of MOPAC 23.3.0 and earlier from conda-forge does not follow <strong>THREADS</strong> in
+conventional (not <a href="mozyme.html">MOZYME</a>) calculations: its matrix library, OpenBLAS, uses all the cores
+unless <strong>OMP_NUM_THREADS</strong> is set.&nbsp; Later versions pass the number of threads on to OpenBLAS.&nbsp; If the
+environment variable <strong>OPENBLAS_NUM_THREADS</strong> is set, OpenBLAS uses that number instead.</p>
 <p>When more than one thread is used, the output gives the parallel efficiency after the 
 wall-clock and computation times, for example</p>
 <pre>          WALL-CLOCK TIME         =         16 MINUTES AND 6.012 SECONDS
