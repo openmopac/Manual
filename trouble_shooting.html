@@ -183,13 +183,13 @@ Several are available at no cost, but of course they are less powerful than the
 commercial programs. </p>
 <p><font face="Arial">How do I run MOPAC jobs on a <a name="several machines">
 multi-processor machine?</a></font></p>
-<p><font face="Times New Roman">By default, MOPAC will use multi-threading, so a 
-single job will use as many threads as it needs to make the job run faster.&nbsp; 
-Conventional jobs typically run several times faster but jobs that use MOZYME 
-normally only run a few percent faster.&nbsp; </font></p>
+<p><font face="Times New Roman">By default, each MOPAC job uses one thread.&nbsp; 
+To make a single large job run faster, add keyword <a href="threads.html"><tt>THREADS=<i>n</i></tt></a>, 
+or <tt>THREADS=AUTO</tt> to let MOPAC choose the number of threads.&nbsp; </font></p>
 <p><font face="Times New Roman">If a large number of jobs is to be run, either 
-simultaneously or using a queuing system, the most efficient method is to add 
-keyword <a href="threads.html"><tt>THREADS=1</tt></a> to the data-sets.&nbsp;&nbsp; 
+simultaneously or using a queuing system, the most efficient method is to use 
+one thread for each job.&nbsp; This is the default, unless the environment variable <tt>OMP_NUM_THREADS</tt> is set; 
+in MOPAC 23.2.6 and earlier, add keyword <a href="threads.html"><tt>THREADS=1</tt></a> to the data-sets.&nbsp;&nbsp; 
 When multi-threading is disabled there is less system overhead and as a result 
 normally over 99% of the CPU power will be available for running MOPAC.&nbsp; If 
 a queuing system is used, set the maximum number of jobs to be run 
@@ -566,10 +566,11 @@ the frequency of dumps by adding <a href="dump.html"><tt>DUMP=2D</tt></a>.&nbsp;
 multi-processor Mac computers can run 50 or more jobs simultaneously for weeks 
 at a time.</p>
 <p>For both Windows and Mac machines, if multiple jobs are run simultaneously, so that the computer is running at 
-its maximum rate, add keyword <a href="threads.html"><tt>THREADS=1</tt></a>.&nbsp; 
-Without this keyword, each copy of MOPAC will try to use several threads, and 
-the different MOPAC jobs will compete for resources, so the computer's operating 
-system will work hard to decide which process gets which thread.&nbsp; This 
+its maximum rate, use one thread for each job.&nbsp; This is the default; in MOPAC 23.2.6 and earlier, 
+add keyword <a href="threads.html"><tt>THREADS=1</tt></a>.&nbsp; 
+If each copy of MOPAC used several threads, 
+the different MOPAC jobs would compete for resources, so the computer's operating 
+system would work hard to decide which process gets which thread.&nbsp; This 
 wastes valuable CPU time.</p>
 <p><font face="Arial">Can you <a name="help me">help me</a> with my research?</font></p>
 <p><font face="Times New Roman">No.&nbsp; A small amount of research is done, 
