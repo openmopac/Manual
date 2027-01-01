@@ -28,7 +28,7 @@ same time.&nbsp; To use more, add <tt>THREADS=<i>n</i></tt>, where <tt><i>n</i><
 of threads to be used.&nbsp; This is worthwhile for large systems, particularly with 
 <a href="mozyme.html"><tt>MOZYME</tt></a>; the number of cores in the computer is a good choice, or, 
 if the cores are of two kinds, the number of fast (performance) cores.</p>
-<p><tt>THREADS=AUTO</tt> (versions after 23.3.1) lets MOPAC choose the number of threads from the number of atomic orbitals and 
+<p><tt>THREADS=AUTO</tt> (from version 23.4.0) lets MOPAC choose the number of threads from the number of atomic orbitals and 
 the kind of calculation, so that the job gets most of the possible speed without tying up many more cores than it can use well:</p>
 <table border="1" cellpadding="4" cellspacing="0">
 <tr><th>Number of orbitals</th><th>Conventional SCF</th><th>Conventional SCF with OpenBLAS</th><th>Conventional SCF with Apple's Accelerate library</th><th><a href="mozyme.html"><tt>MOZYME</tt></a></th></tr>
